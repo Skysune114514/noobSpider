@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/logs/logs",
+    "pages/user/user",
+    "pages/messages/messages",
+    "pages/article/article",
+    "pages/search/search",
+    "pages/history/history"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#2f2f2f",
+    "navigationBarTitleText": "摄影世界",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#ffffff",
+    "selectedColor": "#e98f36",
+    "backgroundColor": "#2f2f2f",
+    "list": [
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "/images/tabs/msgs.png",
+        "selectedIconPath": "/images/tabs/msgs_active.png"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "/images/tabs/index.png",
+        "selectedIconPath": "/images/tabs/index_active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "我的",
+        "iconPath": "/images/tabs/user.png",
+        "selectedIconPath": "/images/tabs/user_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

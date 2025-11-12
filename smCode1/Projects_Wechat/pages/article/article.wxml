@@ -1,0 +1,17 @@
+<!--pages/article/article.wxml-->
+<view class="container">
+  <view class="header">
+    <view class="title">{{article.title}}</view>
+    <view class="meta">
+      <text>{{article.author || '未知作者'}}</text>
+      <text>{{article.datetime}}</text>
+    </view>
+    <view class="tags">
+      <block wx:for="{{article.tag || []}}" wx:key="index">
+        <text class="tag">{{item}}</text>
+      </block>
+    </view>
+  </view>
+  
+  <rich-text nodes="{{article.content}}" class="content"></rich-text>
+</view>

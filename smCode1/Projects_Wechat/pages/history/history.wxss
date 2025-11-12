@@ -1,0 +1,145 @@
+/* pages/history/history.wxss */
+
+.container {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  padding-top: 0;
+}
+
+/* 页面标题样式 */
+.page-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30rpx 20rpx;
+  background-color: transparent;
+}
+
+.page-title {
+  font-size: 42rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+/* 文章列表样式 */
+.article-list {
+  padding: 20rpx;
+  background-color: #f8f8f8;
+}
+
+.article-item {
+  display: flex;
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  background-color: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.article-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.1);
+}
+
+.article-item image {
+  width: 180rpx;
+  height: 135rpx;
+  margin-right: 20rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.article-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 135rpx;
+}
+
+.article-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.article-meta {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+  display: flex;
+  align-items: center;
+}
+
+.article-meta text:first-child {
+  margin-right: 20rpx;
+}
+
+.article-tags {
+  margin-bottom: 8rpx;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-block;
+  background: #f0f0f0;
+  color: #666;
+  padding: 4rpx 10rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  margin-right: 8rpx;
+  margin-bottom: 4rpx;
+}
+
+.article-excerpt {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-bottom: 8rpx;
+}
+
+
+
+/* 无结果提示样式 */
+.no-result {
+  text-align: center;
+  padding: 100rpx 20rpx;
+  color: #999;
+}
+
+.no-result-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 清空按钮样式 */
+.clear-btn {
+  margin: 40rpx 20rpx;
+  padding: 20rpx;
+  background-color: #e98f36;
+  border-radius: 12rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(233, 143, 54, 0.3);
+}
+
+.clear-btn:active {
+  transform: scale(0.98);
+}
+
+.clear-btn-text {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: bold;
+}

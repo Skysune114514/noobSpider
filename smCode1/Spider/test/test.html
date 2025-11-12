@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>加法计算器</title>
+    <script src="js/v3.2.8/vue.global.prod.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <input type="number" v-model="sum1"/>
+        +
+        <input type="number" v-model="sum2"/>
+        = <span v-if="result !== null">{{result}}</span>
+        <br>
+        <button @click="calculateSum">计算</button>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        
+        createApp({
+            data() {
+                return {
+                    sum1: null,
+                    sum2: null,
+                    result: null
+                }
+            },
+            methods: {
+                calculateSum() {
+                    if(this.sum1 === null || this.sum2 === null || this.sum1 === '' || this.sum2 === '') {
+                        alert('请输入两个数字');
+                        return;
+                    }
+                    
+                    const sum1 = parseFloat(this.sum1);
+                    const sum2 = parseFloat(this.sum2);
+                    
+                    axios.post('http://127.0.0.1:5000/add', {
+                        sum1: sum1,
+                        sum2: sum2
+                    })
+                    .then(response => {
+                        this.result = response.data.result;
+                    })
+                    .catch(error => {
+                        this.result = '计算错误';
+                        console.error('请求失败:', error);
+                    });
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

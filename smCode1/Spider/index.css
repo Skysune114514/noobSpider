@@ -1,0 +1,135 @@
+#app {
+	margin: 0 auto; /* 水平居中 */
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center; /* 子元素水平居中 */
+	background-color: #ffffff;
+}
+
+.nav {
+	background-color: #2d2d2d;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}.nav1{
+	height: 100%;
+	margin-left: 300px;
+	display: flex;
+	flex-direction: row;
+}.nav1 button{
+	color: #ffffff;
+	background: #2d2d2d;
+	border: none;
+	font-size: 20px;
+	margin: 10px 10px;
+}.nav1 button:hover{
+	background-color: #ffaa00;
+}
+
+.findElements {
+	display: flex;
+	background-color: #f0f0f0;
+	flex-direction: row;
+	justify-content: space-around;
+	margin-top: 2.5%;
+	border: 3px solid #2d2d2d;
+	border-radius: 10px;
+	width: 80%;
+	}
+	.pages {
+		display: flex;
+		flex-direction: row;
+		margin-right: 20px;
+		}.pages input {
+			text-align: center;
+			width: 50px;
+			height: 30px;
+			border-radius: 5px;
+			border: 1px solid #2d2d2d;
+		}.pages button {
+			width: 30px;
+			height: 30px;
+			margin: 5px 5px;
+			background: #2d2d2d;
+			color: white;
+			border-radius: 3px;
+			border: 1px solid #2d2d2d;
+			cursor: pointer;
+	}
+	.search {
+		margin: 50px 20px;
+		display: flex;
+		flex-direction: column;
+		}.search input {
+			width: 550px;
+			height: 40px;
+		}.search button{
+			height: 40px;
+			width: 60px;
+			margin: 10px 10px;
+			background: #2d2d2d;
+			color: white;
+			border-radius: 3px;
+			border: 1px solid #2d2d2d;
+			cursor: pointer;
+}
+.theArticles {
+	display: flex;
+	background-color: #ffffff;
+	flex-direction: column;
+	justify-content: center;
+	
+	width: 80%;
+}.article {
+        border: 3px solid #2d2d2d;
+        padding: 15px;
+		background-color: #f0f0f0;
+        margin: 20px 10px;
+        border-radius: 10px;
+        }
+        .article img {
+            max-width: 200px;
+            height: auto;
+        }
+        .tag {
+            display: inline-block;
+            background: #f0f0f0;
+            padding: 2px 5px;
+            margin-right: 5px;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+		.article button {
+			height: 40px;
+			width: 60px;
+			margin: 10px 10px;
+			background: #2d2d2d;
+			color: white;
+			border-radius: 3px;
+			border: 1px solid #2d2d2d;
+			cursor: pointer;
+		}
+		button:hover {
+			background: #ffaa00;
+		}
+.single-content{
+	align-items: center;
+	justify-content: center;
+	margin: 20px 20px;
+}.single-content #attachment{
+	align-items: center;
+	justify-content: center;
+}.single-content p{
+	align-items: center;
+	justify-content: center;
+}.single-content p #alignnone{
+	margin: 0 auto;
+}
+.subContent{
+	margin: 20px 20px; 
+	justify-content: center;
+}.subContent div{
+	justify-content: center;
+}

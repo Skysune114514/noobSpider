@@ -1,0 +1,49 @@
+<!--pages/history/history.wxml-->
+<!-- 浏览历史页面 - 显示用户浏览过的文章列表 -->
+
+<view class="container">
+  <!-- 页面标题区域 - 显示历史记录数量 -->
+  <view class="page-header">
+    <text class="page-title">浏览历史：{{historyList.length}}条</text>
+  </view>
+
+  <!-- 文章列表区域 - 循环显示所有浏览历史 -->
+  <view class="article-list">
+    <!-- 使用wx:for循环遍历历史记录数组，wx:key指定唯一标识 -->
+    <block wx:for="{{historyList}}" wx:key="titleUrl">
+      <!-- 单个文章卡片 - 点击可跳转到文章详情 -->
+      <view class="article-item" bindtap="goToArticle" data-url="{{item.titleUrl}}">
+        <!-- 文章封面图片 - 如果有图片则显示 -->
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+        <!-- 文章内容区域 -->
+        <view class="article-content">
+          <!-- 文章标题 -->
+          <view class="article-title">{{item.title}}</view>
+          <!-- 文章元信息 - 作者和发布时间 -->
+          <view class="article-meta">
+            <text>{{item.author || '未知作者'}}</text>
+            <text>{{item.datetime}}</text>
+          </view>
+          <!-- 文章标签 - 循环显示所有标签 -->
+          <view class="article-tags">
+            <block wx:for="{{item.tag || []}}" wx:key="index">
+              <text class="tag">{{item}}</text>
+            </block>
+          </view>
+          <!-- 文章摘要 -->
+          <view class="article-excerpt">{{item.excerpt || '暂无摘要'}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 无记录提示 - 当没有浏览历史时显示 -->
+  <view wx:if="{{historyList.length === 0}}" class="no-result">
+    <text class="no-result-text">暂无浏览历史</text>
+  </view>
+
+  <!-- 清空按钮 - 当有浏览历史时显示，点击可清空所有记录 -->
+  <view wx:if="{{historyList.length > 0}}" class="clear-btn" bindtap="clearHistory">
+    <text class="clear-btn-text">清空浏览历史</text>
+  </view>
+</view>

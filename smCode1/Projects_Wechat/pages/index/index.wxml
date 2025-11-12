@@ -1,0 +1,82 @@
+<!--index.wxml-->
+<!-- 轮播图区域 -->
+<scroll-view scroll-y style="height: 100vh;" bindscroll="onScroll" scroll-top="{{scrollTop}}">
+  <!-- 搜索栏 -->
+  <view class="search-container">
+    <view class="search-box">
+      <image class="search-icon" src="images/search.png" mode="aspectFit"></image>
+      <input 
+        class="search-input" 
+        placeholder="搜索文章..." 
+        placeholder-style="color: #ccc;"
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+        bindconfirm="goToSearch"
+      />
+      <view class="search-btn" bindtap="goToSearch">
+        <text class="search-btn-text">搜索</text>
+      </view>
+    </view>
+    <view class="search-tips">
+      <text class="tips-text">默认值为*1-5，默认交集；+改为并集，#查询标签，@查询作者，*页码范围</text>
+    </view>
+  </view>
+  
+  <!-- 轮播图展示最新5篇文章 -->
+  <swiper indicator-dots autoplay interval="3000" circular style="height: 350rpx;">
+   <block wx:for="{{swiperArticles}}" wx:key="titleUrl">
+     <swiper-item>
+      <view class="swiper-item-container" bind:tap="goToArticle" data-url="{{item.titleUrl}}"> 
+        <image 
+           src="{{item.image}}" 
+           mode="aspectFill" 
+           wx:if="{{item.image}}"
+         ></image>
+         <view class="swiper-title">{{item.title}}</view>
+      </view>
+     </swiper-item>
+   </block>
+</swiper>
+
+  <!-- 栏目导航 -->
+  <view class="grid">
+    <block wx:for="{{navItems}}" wx:key="index">
+      <navigator class="grid-item" bindtap="changeNav" data-index="{{index}}">
+        <text>{{item.name}}</text>
+      </navigator>
+    </block>
+  </view>
+
+  <!-- 文章列表 -->
+  <view class="article-list">
+    <block wx:for="{{articles}}" wx:key="index">
+      <view class="article-item" bindtap="goToArticle" data-url="{{item.titleUrl}}">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="article-content">
+          <view class="article-title">{{item.title}}</view>
+          <view class="article-meta">
+            <text>{{item.author || '未知作者'}}</text>
+            <text>{{item.datetime}}</text>
+          </view>
+          <view class="article-tags">
+            <block wx:for="{{item.tag || []}}" wx:key="index">
+              <text class="tag">{{item}}</text>
+            </block>
+          </view>
+          <view class="article-excerpt">{{item.excerpt || '暂无摘要'}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+    {{loading ? '加载中...' : '点击加载更多'}}
+  </view>
+  
+</scroll-view>
+
+<!-- 置顶按钮 -->
+<view class="back-to-top" bindtap="scrollToTop" wx:if="{{showTopButton}}">
+  <text class="top-icon">↑</text>
+</view>

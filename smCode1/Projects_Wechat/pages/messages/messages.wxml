@@ -1,0 +1,4 @@
+<!--pages/messages/messages.wxml-->
+<view class="container">
+  <text> 暂无任何消息 </text>
+</view>
